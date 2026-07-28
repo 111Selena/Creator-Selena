@@ -807,30 +807,176 @@ a:hover { color: var(--purple); }
 .fade-in { opacity: 0; transition: opacity 1s ease; }
 .fade-in.visible { opacity: 1; }
 
-/* ========== Responsive ========== */
+/* ========== Responsive — Mobile ========== */
 @media (max-width: 768px) {
-  .container { padding: 0 24px; }
-  h1 { font-size: 2.6rem; }
-  .hero h1 { font-size: 3.2rem; }
-  .hero { min-height: 80vh; }
-  .method-grid { grid-template-columns: repeat(2, 1fr); }
-  .struggle-block { grid-template-columns: 1fr; gap: 20px; }
-  .struggle-block.reverse { direction: ltr; }
-  .stats-row { grid-template-columns: repeat(2, 1fr); }
-  .core-quote { font-size: 1.5rem; }
-  .butterfly-container { display: none; }
-  .cocoon { display: none; }
-  .scroll-track { right: 10px; }
-  .scroll-butterfly { right: 4px; }
-  .pie-wrapper { flex-direction: column; gap: 28px; }
+  /* ----- Base ----- */
+  html { font-size: 14px; }
+  .container { padding: 0 16px; }
+  .section { padding: 50px 0; }
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.5rem; }
+
+  /* ----- Nav: horizontal scroll ----- */
+  .nav { padding: 10px 14px; flex-wrap: nowrap; }
+  .nav-title { font-size: 0.95rem; flex-shrink: 0; margin-right: 10px; }
+  .nav-links { gap: 8px; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a { font-size: 0.62rem; white-space: nowrap; flex-shrink: 0; }
+
+  /* ----- Hero ----- */
+  .hero { min-height: 70vh; }
+  .hero h1 { font-size: 2.8rem; }
+  .hero-eyebrow { font-size: 0.62rem; margin-bottom: 14px; letter-spacing: 0.12em; }
+  .hero-subtitle { font-size: 0.85rem; max-width: 100%; margin-bottom: 28px; }
+  .hero-observation { padding: 12px 12px 12px 28px; font-size: 0.75rem; max-width: 100%; }
+  .hero-observation::before { width: 20px; font-size: 0.45rem; }
+  .hero h1 .dot { width: 8px; height: 8px; top: -14px; }
+
+  /* ----- Scroll progress ----- */
+  .scroll-track { right: 6px; top: 60px; }
+  .scroll-butterfly { right: 1px; }
+  .scroll-butterfly svg { width: 13px; height: 11px; }
+  .scroll-hint { bottom: 20px; }
+  .scroll-hint span { font-size: 0.55rem; }
+
+  /* ----- Section ----- */
+  .section-title { font-size: 1.45rem; margin-bottom: 28px; }
+  .section-num { font-size: 0.68rem; margin-bottom: 10px; }
+
+  /* ----- Source method cards ----- */
+  .method-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .method-card { padding: 18px 12px; }
+  .method-card .method-icon { font-size: 1.4rem; }
+  .method-card h3 { font-size: 0.88rem; }
+  .method-card p { font-size: 0.72rem; }
+
+  /* ----- Highlight cards (发现1&2) ----- */
+  .highlight-card { padding: 18px 16px; margin-bottom: 14px; }
+  .highlight-card .label { font-size: 0.6rem; }
+  .highlight-card h3 { font-size: 0.92rem; }
+  .highlight-card p { font-size: 0.76rem; }
+
+  /* ----- Findings grid (发现1&2) ----- */
+  .findings-grid { grid-template-columns: 1fr !important; gap: 14px !important; }
+
+  /* ----- Data table ----- */
+  .data-table-wrap { margin: 16px 0; }
+  .data-table { font-size: 0.62rem; }
+  .data-table thead th { padding: 8px 5px; font-size: 0.58rem; letter-spacing: 0.03em; }
+  .data-table tbody td { padding: 7px 5px; }
+  .rank-num { font-size: 0.72rem; }
+
+  /* ----- Pie chart (求职去向) ----- */
+  .pie-wrapper { flex-direction: column; gap: 18px; }
   .pie-chart { width: 200px; height: 200px; min-width: 200px; }
-  .employment-layout { flex-direction: column; align-items: center; }
+  .pie-center { width: 70px; height: 70px; }
+  .pie-center span { font-size: 0.6rem; }
+  .pie-legend { gap: 7px; }
+  .pie-legend-item { font-size: 0.7rem; }
+  .pie-legend-pct { font-size: 0.65rem; }
+
+  /* ----- Employment layout ----- */
+  .employment-layout { flex-direction: column; align-items: center; gap: 20px; }
   .employment-pie-col { flex: 0 0 auto; }
-  .emp-card-pct { font-size: 1.1rem; }
+  .employment-pie-col .pie-chart { width: 200px; height: 200px; min-width: 200px; }
+  .employment-pie-col .pie-center { width: 78px; height: 78px; }
+  .employment-pie-col .pie-center span { font-size: 0.62rem; }
+  .employment-cards-col { min-width: 100%; gap: 10px; }
+  .emp-card { padding: 10px 12px; }
+  .emp-card-title { font-size: 0.76rem; }
+  .emp-card-jobs { font-size: 0.68rem; }
+  .emp-card-pct { font-size: 1rem; }
+  .emp-card-demand { font-size: 0.56rem; padding: 1px 5px; }
+  .employment-pie-label { font-size: 0.66rem; }
+  .pie-sector-label { font-size: 0.48rem; }
+  .pie-sector-label .pct { font-size: 0.6rem; }
+
+  /* ----- Stats row ----- */
+  .stats-row { grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 24px 0; }
+  .stat-card { padding: 14px 10px; }
+  .stat-value { font-size: 1.2rem; }
+  .stat-label { font-size: 0.6rem; }
+
+  /* ----- Struggle blocks ----- */
+  .struggle-block { grid-template-columns: 1fr; gap: 14px; margin-bottom: 36px; padding: 12px 0; }
+  .struggle-block.reverse { direction: ltr; }
+  .struggle-num { font-size: 2.2rem; }
+  .struggle-text h3 { font-size: 0.95rem; }
+  .struggle-text p { font-size: 0.76rem; }
+  .quote-bubble { padding: 10px 12px 10px 22px; font-size: 0.7rem; }
+  .quote-bubble::before { left: 6px; top: 10px; font-size: 0.7rem; }
+  .quote-source { font-size: 0.6rem; margin-left: 8px; }
+
+  /* ----- Growth cards ----- */
+  .growth-grid { gap: 12px; margin: 20px 0; }
+  .growth-card { padding: 18px 16px; gap: 7px; }
+  .growth-num { font-size: 1.5rem; }
+  .growth-card h3 { font-size: 0.88rem; }
+  .growth-card .growth-desc { font-size: 0.72rem; }
+  .growth-card .growth-roles { font-size: 0.68rem; }
+  .growth-card .growth-roles span { font-size: 0.6rem; padding: 2px 6px; margin: 1px 3px 1px 0; }
+  .growth-card .growth-opp { font-size: 0.7rem; }
+
+  /* ----- Core insight ----- */
+  .core-insight { padding: 60px 0; }
+  .core-quote { font-size: 1.35rem; max-width: 100%; }
+  .core-sub { font-size: 0.8rem; }
+  .core-keywords { gap: 8px; margin-top: 24px; }
+  .core-keywords span { padding: 6px 12px; font-size: 0.68rem; }
+
+  /* ----- Action list ----- */
+  .action-list li { padding: 16px 0 16px 40px; }
+  .action-list li::before { width: 30px; height: 30px; font-size: 0.7rem; top: 14px; left: 0; }
+  .action-list li h3 { font-size: 0.88rem; }
+  .action-list li p { font-size: 0.74rem; }
+
+  /* ----- Footer ----- */
+  .footer { padding: 40px 0 30px; }
+  .footer h3 { font-size: 1.2rem; }
+  .footer p { font-size: 0.7rem; }
+  .footer .data-note { font-size: 0.6rem; }
+  .footer .footer-butterfly { width: 34px; }
+
+  /* ----- Hide desktop-only ----- */
+  .butterfly-container, .cocoon { display: none !important; }
+  .cursor-butterfly, .cursor-trail { display: none !important; }
+  .float-butterfly { display: none !important; }
+  body { cursor: auto; }
+  .hero-bg-butterfly svg { opacity: 0.08; }
+  .core-bg-butterfly svg { opacity: 0.08; }
 }
-@media (max-width: 480px) {
-  .method-grid { grid-template-columns: 1fr; }
-  .stats-row { grid-template-columns: 1fr; }
+
+/* ========== Small Phones ========== */
+@media (max-width: 420px) {
+  html { font-size: 13px; }
+  .container { padding: 0 12px; }
+  .section { padding: 38px 0; }
+
+  .nav { padding: 8px 10px; }
+  .nav-title { font-size: 0.85rem; }
+  .nav-links { gap: 6px; }
+  .nav-links a { font-size: 0.56rem; }
+
+  .hero { min-height: 55vh; }
+  .hero h1 { font-size: 2.2rem; }
+
+  .method-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .method-card { padding: 14px 10px; }
+
+  .stats-row { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stat-card { padding: 12px 8px; }
+  .stat-value { font-size: 1.05rem; }
+
+  .employment-pie-col .pie-chart { width: 170px; height: 170px; min-width: 170px; }
+  .employment-pie-col .pie-center { width: 66px; height: 66px; }
+  .pie-sector-label { font-size: 0.4rem; }
+  .pie-sector-label .pct { font-size: 0.5rem; }
+
+  .growth-card { padding: 14px 12px; }
+  .growth-num { font-size: 1.3rem; }
+  .core-quote { font-size: 1.15rem; }
+  .action-list li { padding: 14px 0 14px 34px; }
+  .action-list li::before { width: 26px; height: 26px; font-size: 0.62rem; top: 12px; }
 }
 
 /* ========== Scroll Indicator ========== */
@@ -1077,7 +1223,7 @@ a:hover { color: var(--purple); }
     <div class="section-num">02</div>
     <h2 class="section-title fade-up">我发现了什么</h2>
 
-    <div style="margin-top:32px; display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+    <div class="findings-grid" style="margin-top:32px; display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
       <div class="highlight-card fade-up">
         <div class="label">发现 1</div>
         <h3>灵活就业是影视专业的第一大去向</h3>
@@ -1124,12 +1270,12 @@ a:hover { color: var(--purple); }
         <div class="pie-chart">
           <div class="pie-center"><span>六大方向<br>18个岗位</span></div>
           <!-- Sector labels positioned at midpoint of each slice -->
-          <span class="pie-sector-label" style="left:195px; top:83px;">影视制作<span class="pct">30%</span></span>
-          <span class="pie-sector-label" style="left:181px; top:192px;">内容运营<span class="pct">18%</span></span>
-          <span class="pie-sector-label" style="left:98px; top:203px;">跨界岗位<span class="pct">17%</span></span>
-          <span class="pie-sector-label" style="left:51px; top:143px;">MCN直播<span class="pct">15%</span></span>
-          <span class="pie-sector-label" style="left:68px; top:79px;">品牌营销<span class="pct">12%</span></span>
-          <span class="pie-sector-label" style="left:110px; top:53px;">综艺纪录<span class="pct">8%</span></span>
+          <span class="pie-sector-label" style="left:75%; top:31.9%;">影视制作<span class="pct">30%</span></span>
+          <span class="pie-sector-label" style="left:69.6%; top:73.8%;">内容运营<span class="pct">18%</span></span>
+          <span class="pie-sector-label" style="left:37.7%; top:78.1%;">跨界岗位<span class="pct">17%</span></span>
+          <span class="pie-sector-label" style="left:19.6%; top:55%;">MCN直播<span class="pct">15%</span></span>
+          <span class="pie-sector-label" style="left:26.2%; top:30.4%;">品牌营销<span class="pct">12%</span></span>
+          <span class="pie-sector-label" style="left:42.3%; top:20.4%;">综艺纪录<span class="pct">8%</span></span>
         </div>
         <p class="employment-pie-label">影视专业泛内容类岗位分布（估算占比）</p>
       </div>
