@@ -1,0 +1,4 @@
+deploy/
+.workbuddy/
+plans/
+node_modules/
