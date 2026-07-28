@@ -392,8 +392,8 @@ a:hover { color: var(--purple); }
   overflow: hidden;
 }
 .hero-bg-butterfly svg {
-  width: 85%; height: 85%; opacity: 0.16;
-  filter: drop-shadow(0 0 18px rgba(212,120,255,0.5));
+  width: 85%; height: 85%; opacity: 0.35;
+  filter: drop-shadow(0 0 24px rgba(228,136,255,0.6)) drop-shadow(0 0 8px rgba(240,160,255,0.35));
 }
 .core-bg-butterfly {
   position: absolute; inset: 0; pointer-events: none; z-index: 1;
@@ -401,8 +401,8 @@ a:hover { color: var(--purple); }
   overflow: hidden;
 }
 .core-bg-butterfly svg {
-  width: 70%; height: 70%; opacity: 0.16;
-  filter: drop-shadow(0 0 18px rgba(212,120,255,0.5));
+  width: 70%; height: 70%; opacity: 0.35;
+  filter: drop-shadow(0 0 24px rgba(228,136,255,0.6)) drop-shadow(0 0 8px rgba(240,160,255,0.35));
 }
 
 /* ========== Employment Layout: Pie + Cards ========== */
@@ -545,6 +545,14 @@ a:hover { color: var(--purple); }
 }
 .highlight-card h3 { font-size: 1.15rem; margin-bottom: 4px; }
 .highlight-card p { font-size: 0.9rem; color: var(--text); margin: 0; }
+
+/* Findings grid */
+.findings-grid {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
 
 /* ========== Data Table (Holographic) ========== */
 .data-table-wrap {
@@ -799,6 +807,41 @@ a:hover { color: var(--purple); }
   color: var(--text-mid);
 }
 .annot strong { color: var(--cyan); }
+
+/* ========== Back to Top ========== */
+.back-to-top {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(180,77,255,0.5);
+  background: rgba(28,19,56,0.92);
+  backdrop-filter: blur(12px);
+  color: #d488ff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: opacity 0.35s, transform 0.35s, visibility 0.35s, box-shadow 0.25s;
+  box-shadow: 0 0 12px rgba(180,77,255,0.15);
+}
+.back-to-top svg { width: 20px; height: 20px; }
+.back-to-top:hover {
+  border-color: rgba(180,77,255,0.9);
+  box-shadow: 0 0 24px rgba(180,77,255,0.4);
+  color: #f0c0ff;
+}
+.back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
 .annot .tag-high, .annot .tag-mid, .annot .tag-low { font-weight: 600; }
 
 /* ========== Animations ========== */
@@ -807,176 +850,443 @@ a:hover { color: var(--purple); }
 .fade-in { opacity: 0; transition: opacity 1s ease; }
 .fade-in.visible { opacity: 1; }
 
+/* ========== Persona Puzzle ========== */
+.persona-section {
+  padding: 80px 0 60px;
+  overflow: hidden;
+  position: relative;
+}
+.persona-intro {
+  text-align: center;
+  margin-bottom: 52px;
+}
+.persona-intro .section-label {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--purple);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  padding: 4px 18px;
+  border: 1px solid rgba(180,77,255,0.2);
+  border-radius: 20px;
+  background: rgba(180,77,255,0.05);
+}
+.persona-intro h2 {
+  font-size: 1.8rem;
+  color: var(--text);
+  margin: 0;
+}
+.persona-intro .persona-subtitle {
+  color: var(--text-dim);
+  font-size: 0.92rem;
+  margin-top: 10px;
+}
+
+/* Puzzle row */
+.persona-puzzle {
+  display: flex;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+  padding: 10px 0 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Single puzzle piece */
+.persona-piece {
+  position: relative;
+  flex: 1 1 180px;
+  max-width: 190px;
+  background: linear-gradient(160deg, rgba(28,15,55,0.97) 0%, rgba(16,8,38,0.99) 100%);
+  border: 1.5px solid rgba(180,77,255,0.18);
+  border-radius: 14px;
+  padding: 24px 14px 20px;
+  text-align: center;
+  cursor: default;
+  transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1),
+              box-shadow 0.4s ease,
+              border-color 0.4s ease,
+              background 0.4s ease;
+  z-index: 1;
+  opacity: 0;
+  transform: translateY(50px);
+}
+.persona-piece.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delays */
+.persona-piece:nth-child(1) { transition-delay: 0.06s, 0.06s, 0.06s, 0.06s; }
+.persona-piece:nth-child(2) { transition-delay: 0.16s, 0.16s, 0.16s, 0.16s; }
+.persona-piece:nth-child(3) { transition-delay: 0.26s, 0.26s, 0.26s, 0.26s; }
+.persona-piece:nth-child(4) { transition-delay: 0.36s, 0.36s, 0.36s, 0.36s; }
+.persona-piece:nth-child(5) { transition-delay: 0.46s, 0.46s, 0.46s, 0.46s; }
+
+/* Color themes per piece */
+.persona-piece:nth-child(1) { --pc: #b44dff; }
+.persona-piece:nth-child(2) { --pc: #00e5ff; }
+.persona-piece:nth-child(3) { --pc: #ff6b9d; }
+.persona-piece:nth-child(4) { --pc: #ffd166; }
+.persona-piece:nth-child(5) { --pc: #7bf0a8; }
+
+/* Puzzle tabs — circle on right edge */
+.persona-piece::after {
+  content: '';
+  position: absolute;
+  right: -9px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1.5px solid var(--pc);
+  box-shadow: 0 0 6px rgba(180,77,255,0.2);
+  z-index: 3;
+  transition: all 0.4s ease;
+}
+/* Odd pieces — tab at top, Even — tab at bottom */
+.persona-piece:nth-child(1)::after { top: 20%; }
+.persona-piece:nth-child(2)::after { top: 68%; }
+.persona-piece:nth-child(3)::after { top: 22%; }
+.persona-piece:nth-child(4)::after { top: 64%; }
+.persona-piece:nth-child(5)::after { display: none; }
+
+/* Puzzle hole — dashed circle on left edge */
+.persona-piece::before {
+  content: '';
+  position: absolute;
+  left: -9px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px dashed rgba(180,77,255,0.12);
+  z-index: 2;
+  opacity: 0.5;
+  transition: all 0.4s ease;
+}
+.persona-piece:nth-child(1)::before { display: none; }
+.persona-piece:nth-child(2)::before { top: 20%; border-color: #b44dff; opacity: 0.45; }
+.persona-piece:nth-child(3)::before { top: 68%; border-color: #00e5ff; opacity: 0.45; }
+.persona-piece:nth-child(4)::before { top: 22%; border-color: #ff6b9d; opacity: 0.45; }
+.persona-piece:nth-child(5)::before { top: 64%; border-color: #ffd166; opacity: 0.45; }
+
+/* Internal elements */
+.persona-icon-ring {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  margin: 0 auto 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+  background: rgba(255,255,255,0.03);
+  border: 1.5px solid var(--pc);
+  transition: all 0.4s ease;
+}
+.persona-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--pc);
+  margin-bottom: 6px;
+  transition: color 0.3s;
+}
+.persona-keyword {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-family: var(--mono);
+  color: var(--pc);
+  opacity: 0.6;
+  letter-spacing: 0.06em;
+  padding: 2px 10px;
+  border: 1px solid var(--pc);
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+.persona-quote {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+  font-style: italic;
+}
+.persona-quote em {
+  font-style: normal;
+  color: var(--text);
+}
+
+/* Hover — piece rises and glows */
+.persona-piece:hover {
+  transform: translateY(-8px) scale(1.04);
+  z-index: 10;
+  box-shadow: 0 14px 44px rgba(0,0,0,0.5),
+              0 0 32px color-mix(in srgb, var(--pc) 30%, transparent);
+  border-color: var(--pc);
+  background: linear-gradient(160deg, rgba(28,15,55,1) 0%, rgba(20,10,45,1) 100%);
+}
+.persona-piece:hover .persona-icon-ring {
+  background: rgba(255,255,255,0.07);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--pc) 35%, transparent);
+}
+.persona-piece:hover::after {
+  box-shadow: 0 0 12px color-mix(in srgb, var(--pc) 50%, transparent);
+}
+
+/* Next sibling of hovered piece */
+.persona-piece:hover + .persona-piece {
+  border-color: rgba(180,77,255,0.45);
+  box-shadow: 0 0 18px rgba(180,77,255,0.12);
+}
+/* Previous sibling of hovered piece */
+.persona-piece:has(+ .persona-piece:hover) {
+  border-color: rgba(180,77,255,0.4);
+  box-shadow: 0 0 16px rgba(180,77,255,0.1);
+}
+
+/* Center connecting line */
+.persona-puzzle::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(180,77,255,0.12) 25%, rgba(180,77,255,0.12) 75%, transparent);
+  z-index: 0;
+  pointer-events: none;
+}
+
 /* ========== Responsive — Mobile ========== */
 @media (max-width: 768px) {
   /* ----- Base ----- */
-  html { font-size: 14px; }
-  .container { padding: 0 16px; }
-  .section { padding: 50px 0; }
-  h1 { font-size: 2rem; }
-  h2 { font-size: 1.5rem; }
+  html { font-size: 13px; }
+  .container { padding: 0 14px; }
+  .section { padding: 40px 0; }
+  h1 { font-size: 1.8rem; }
+  h2 { font-size: 1.3rem; }
+  p { line-height: 1.65; }
 
-  /* ----- Nav: horizontal scroll ----- */
-  .nav { padding: 10px 14px; flex-wrap: nowrap; }
-  .nav-title { font-size: 0.95rem; flex-shrink: 0; margin-right: 10px; }
-  .nav-links { gap: 8px; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+  /* ----- Nav: compact horizontal scroll ----- */
+  .nav { padding: 8px 10px; flex-wrap: nowrap !important; overflow: hidden; }
+  .nav-title { font-size: 0.8rem; flex-shrink: 0; margin-right: 8px; letter-spacing: 0.05em; }
+  .nav-links {
+    display: flex !important;
+    gap: 5px;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+    margin: 0;
+  }
   .nav-links::-webkit-scrollbar { display: none; }
-  .nav-links a { font-size: 0.62rem; white-space: nowrap; flex-shrink: 0; }
+  .nav-links li { flex-shrink: 0; }
+  .nav-links a {
+    font-size: 0.58rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 3px 5px;
+    letter-spacing: 0.02em;
+  }
 
   /* ----- Hero ----- */
-  .hero { min-height: 70vh; }
-  .hero h1 { font-size: 2.8rem; }
-  .hero-eyebrow { font-size: 0.62rem; margin-bottom: 14px; letter-spacing: 0.12em; }
-  .hero-subtitle { font-size: 0.85rem; max-width: 100%; margin-bottom: 28px; }
-  .hero-observation { padding: 12px 12px 12px 28px; font-size: 0.75rem; max-width: 100%; }
-  .hero-observation::before { width: 20px; font-size: 0.45rem; }
-  .hero h1 .dot { width: 8px; height: 8px; top: -14px; }
-
-  /* ----- Scroll progress ----- */
-  .scroll-track { right: 6px; top: 60px; }
-  .scroll-butterfly { right: 1px; }
-  .scroll-butterfly svg { width: 13px; height: 11px; }
-  .scroll-hint { bottom: 20px; }
-  .scroll-hint span { font-size: 0.55rem; }
+  .hero { min-height: 55vh; padding-top: 48px; }
+  .hero h1 { font-size: 2.4rem; }
+  .hero-eyebrow { font-size: 0.58rem; margin-bottom: 10px; letter-spacing: 0.1em; }
+  .hero-subtitle { font-size: 0.75rem; max-width: 100%; margin-bottom: 20px; line-height: 1.6; }
+  .hero-observation { padding: 10px 10px 10px 22px; font-size: 0.7rem; max-width: 100%; line-height: 1.55; }
+  .hero-observation::before { width: 18px; font-size: 0.42rem; }
+  .hero h1 .dot { width: 7px; height: 7px; top: -10px; }
+  .scroll-hint { bottom: 16px; }
+  .scroll-hint span { font-size: 0.5rem; }
 
   /* ----- Section ----- */
-  .section-title { font-size: 1.45rem; margin-bottom: 28px; }
-  .section-num { font-size: 0.68rem; margin-bottom: 10px; }
+  .section-title { font-size: 1.3rem; margin-bottom: 20px; }
+  .section-num { font-size: 0.62rem; margin-bottom: 8px; }
 
   /* ----- Source method cards ----- */
-  .method-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .method-card { padding: 18px 12px; }
-  .method-card .method-icon { font-size: 1.4rem; }
-  .method-card h3 { font-size: 0.88rem; }
-  .method-card p { font-size: 0.72rem; }
+  .method-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .method-card { padding: 14px 10px; }
+  .method-card .method-icon { font-size: 1.2rem; }
+  .method-card h3 { font-size: 0.8rem; margin-bottom: 4px; }
+  .method-card p { font-size: 0.68rem; }
 
   /* ----- Highlight cards (发现1&2) ----- */
-  .highlight-card { padding: 18px 16px; margin-bottom: 14px; }
-  .highlight-card .label { font-size: 0.6rem; }
-  .highlight-card h3 { font-size: 0.92rem; }
-  .highlight-card p { font-size: 0.76rem; }
-
-  /* ----- Findings grid (发现1&2) ----- */
-  .findings-grid { grid-template-columns: 1fr !important; gap: 14px !important; }
+  .findings-grid { grid-template-columns: 1fr; gap: 10px; margin-top: 20px; }
+  .highlight-card { padding: 14px 12px; margin-bottom: 0; }
+  .highlight-card .label { font-size: 0.55rem; margin-bottom: 6px; }
+  .highlight-card h3 { font-size: 0.85rem; margin-bottom: 4px; line-height: 1.4; }
+  .highlight-card p { font-size: 0.72rem; line-height: 1.55; }
 
   /* ----- Data table ----- */
-  .data-table-wrap { margin: 16px 0; }
-  .data-table { font-size: 0.62rem; }
-  .data-table thead th { padding: 8px 5px; font-size: 0.58rem; letter-spacing: 0.03em; }
-  .data-table tbody td { padding: 7px 5px; }
-  .rank-num { font-size: 0.72rem; }
+  .data-table-wrap { margin: 12px 0; border-radius: 8px; }
+  .data-table { font-size: 0.58rem; }
+  .data-table thead th { padding: 6px 4px; font-size: 0.54rem; letter-spacing: 0.02em; }
+  .data-table tbody td { padding: 5px 4px; line-height: 1.45; }
+  .rank-num { font-size: 0.68rem; }
+  .pct-highlight { font-size: 0.62rem; }
 
   /* ----- Pie chart (求职去向) ----- */
-  .pie-wrapper { flex-direction: column; gap: 18px; }
-  .pie-chart { width: 200px; height: 200px; min-width: 200px; }
-  .pie-center { width: 70px; height: 70px; }
-  .pie-center span { font-size: 0.6rem; }
-  .pie-legend { gap: 7px; }
-  .pie-legend-item { font-size: 0.7rem; }
-  .pie-legend-pct { font-size: 0.65rem; }
+  .pie-wrapper { flex-direction: column; gap: 14px; align-items: center; }
+  .pie-chart { width: 160px; height: 160px; min-width: 160px; }
+  .pie-center { width: 60px; height: 60px; }
+  .pie-center span { font-size: 0.55rem; }
+  .pie-legend { gap: 5px; }
+  .pie-legend-item { font-size: 0.65rem; }
+  .pie-legend-pct { font-size: 0.6rem; }
 
   /* ----- Employment layout ----- */
-  .employment-layout { flex-direction: column; align-items: center; gap: 20px; }
+  .employment-layout { flex-direction: column; align-items: center; gap: 16px; }
   .employment-pie-col { flex: 0 0 auto; }
-  .employment-pie-col .pie-chart { width: 200px; height: 200px; min-width: 200px; }
-  .employment-pie-col .pie-center { width: 78px; height: 78px; }
-  .employment-pie-col .pie-center span { font-size: 0.62rem; }
-  .employment-cards-col { min-width: 100%; gap: 10px; }
-  .emp-card { padding: 10px 12px; }
-  .emp-card-title { font-size: 0.76rem; }
-  .emp-card-jobs { font-size: 0.68rem; }
-  .emp-card-pct { font-size: 1rem; }
-  .emp-card-demand { font-size: 0.56rem; padding: 1px 5px; }
-  .employment-pie-label { font-size: 0.66rem; }
-  .pie-sector-label { font-size: 0.48rem; }
-  .pie-sector-label .pct { font-size: 0.6rem; }
+  .employment-pie-col .pie-chart { width: 170px; height: 170px; min-width: 170px; }
+  .employment-pie-col .pie-center { width: 66px; height: 66px; }
+  .employment-pie-col .pie-center span { font-size: 0.55rem; }
+  .employment-cards-col { min-width: 100%; gap: 8px; }
+  .emp-card { padding: 8px 10px; gap: 3px; }
+  .emp-card-title { font-size: 0.72rem; }
+  .emp-card-jobs { font-size: 0.64rem; }
+  .emp-card-pct { font-size: 0.9rem; }
+  .emp-card-demand { font-size: 0.52rem; padding: 1px 4px; }
+  .employment-pie-label { font-size: 0.6rem; }
+  .pie-sector-label { font-size: 0.42rem; }
+  .pie-sector-label .pct { font-size: 0.52rem; }
 
   /* ----- Stats row ----- */
-  .stats-row { grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 24px 0; }
-  .stat-card { padding: 14px 10px; }
-  .stat-value { font-size: 1.2rem; }
-  .stat-label { font-size: 0.6rem; }
+  .stats-row { grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 20px 0; }
+  .stat-card { padding: 12px 8px; }
+  .stat-value { font-size: 1.1rem; }
+  .stat-label { font-size: 0.56rem; }
 
   /* ----- Struggle blocks ----- */
-  .struggle-block { grid-template-columns: 1fr; gap: 14px; margin-bottom: 36px; padding: 12px 0; }
+  .struggle-block { grid-template-columns: 1fr; gap: 10px; margin-bottom: 28px; padding: 8px 0; }
   .struggle-block.reverse { direction: ltr; }
-  .struggle-num { font-size: 2.2rem; }
-  .struggle-text h3 { font-size: 0.95rem; }
-  .struggle-text p { font-size: 0.76rem; }
-  .quote-bubble { padding: 10px 12px 10px 22px; font-size: 0.7rem; }
-  .quote-bubble::before { left: 6px; top: 10px; font-size: 0.7rem; }
-  .quote-source { font-size: 0.6rem; margin-left: 8px; }
+  .struggle-num { font-size: 1.8rem; }
+  .struggle-text h3 { font-size: 0.88rem; margin-bottom: 4px; }
+  .struggle-text p { font-size: 0.72rem; line-height: 1.55; }
+  .quote-bubble { padding: 8px 10px 8px 18px; font-size: 0.66rem; line-height: 1.5; }
+  .quote-bubble::before { left: 5px; top: 8px; font-size: 0.65rem; }
+  .quote-source { font-size: 0.55rem; margin-left: 6px; }
 
   /* ----- Growth cards ----- */
-  .growth-grid { gap: 12px; margin: 20px 0; }
-  .growth-card { padding: 18px 16px; gap: 7px; }
-  .growth-num { font-size: 1.5rem; }
-  .growth-card h3 { font-size: 0.88rem; }
-  .growth-card .growth-desc { font-size: 0.72rem; }
-  .growth-card .growth-roles { font-size: 0.68rem; }
-  .growth-card .growth-roles span { font-size: 0.6rem; padding: 2px 6px; margin: 1px 3px 1px 0; }
-  .growth-card .growth-opp { font-size: 0.7rem; }
+  .growth-grid { gap: 10px; margin: 16px 0; }
+  .growth-card { padding: 14px 12px; gap: 5px; }
+  .growth-card-header { gap: 8px; }
+  .growth-num { font-size: 1.3rem; }
+  .growth-card h3 { font-size: 0.82rem; }
+  .growth-card .growth-desc { font-size: 0.68rem; }
+  .growth-card .growth-roles { font-size: 0.64rem; }
+  .growth-card .growth-roles span { font-size: 0.56rem; padding: 1px 5px; margin: 1px 2px 1px 0; }
+  .growth-card .growth-opp { font-size: 0.66rem; }
 
   /* ----- Core insight ----- */
-  .core-insight { padding: 60px 0; }
-  .core-quote { font-size: 1.35rem; max-width: 100%; }
-  .core-sub { font-size: 0.8rem; }
-  .core-keywords { gap: 8px; margin-top: 24px; }
-  .core-keywords span { padding: 6px 12px; font-size: 0.68rem; }
+  .core-insight { padding: 50px 0; }
+  .core-quote { font-size: 1.15rem; max-width: 100%; line-height: 1.5; }
+  .core-sub { font-size: 0.75rem; }
+  .core-keywords { gap: 6px; margin-top: 20px; }
+  .core-keywords span { padding: 5px 10px; font-size: 0.62rem; }
 
   /* ----- Action list ----- */
-  .action-list li { padding: 16px 0 16px 40px; }
-  .action-list li::before { width: 30px; height: 30px; font-size: 0.7rem; top: 14px; left: 0; }
-  .action-list li h3 { font-size: 0.88rem; }
-  .action-list li p { font-size: 0.74rem; }
+  .action-list li { padding: 12px 0 12px 34px; }
+  .action-list li::before { width: 26px; height: 26px; font-size: 0.65rem; top: 11px; left: 0; }
+  .action-list li h3 { font-size: 0.82rem; margin-bottom: 3px; }
+  .action-list li p { font-size: 0.7rem; }
 
   /* ----- Footer ----- */
-  .footer { padding: 40px 0 30px; }
-  .footer h3 { font-size: 1.2rem; }
-  .footer p { font-size: 0.7rem; }
-  .footer .data-note { font-size: 0.6rem; }
-  .footer .footer-butterfly { width: 34px; }
+  .footer { padding: 32px 0 24px; }
+  .footer h3 { font-size: 1rem; }
+  .footer p { font-size: 0.65rem; }
+  .footer .data-note { font-size: 0.55rem; }
+  .footer .footer-butterfly { width: 28px; }
 
   /* ----- Hide desktop-only ----- */
   .butterfly-container, .cocoon { display: none !important; }
   .cursor-butterfly, .cursor-trail { display: none !important; }
   .float-butterfly { display: none !important; }
   body { cursor: auto; }
-  .hero-bg-butterfly svg { opacity: 0.08; }
-  .core-bg-butterfly svg { opacity: 0.08; }
+  .hero-bg-butterfly svg { opacity: 0.18; }
+  .core-bg-butterfly svg { opacity: 0.18; }
+  .back-to-top { bottom: 16px; right: 12px; width: 38px; height: 38px; }
+  .back-to-top svg { width: 17px; height: 17px; }
+  .scroll-track { display: none; }
+
+  /* Persona puzzle */
+  .persona-section { padding: 40px 0 30px; }
+  .persona-intro { margin-bottom: 24px; }
+  .persona-intro h2 { font-size: 1.2rem; }
+  .persona-intro .persona-subtitle { font-size: 0.78rem; }
+  .persona-puzzle { flex-wrap: wrap; gap: 8px; padding: 6px 0 20px; max-width: 100%; }
+  .persona-piece { flex: 0 0 calc(33.33% - 8px); max-width: none; padding: 14px 8px 12px; }
+  .persona-piece::after, .persona-piece::before { display: none; }
+  .persona-puzzle::before { display: none; }
+  .persona-icon-ring { width: 32px; height: 32px; font-size: 1rem; margin-bottom: 8px; }
+  .persona-name { font-size: 0.78rem; }
+  .persona-keyword { font-size: 0.56rem; padding: 1px 6px; }
+  .persona-quote { font-size: 0.65rem; }
 }
 
 /* ========== Small Phones ========== */
 @media (max-width: 420px) {
-  html { font-size: 13px; }
-  .container { padding: 0 12px; }
-  .section { padding: 38px 0; }
+  html { font-size: 12px; }
+  .container { padding: 0 10px; }
+  .section { padding: 32px 0; }
 
-  .nav { padding: 8px 10px; }
-  .nav-title { font-size: 0.85rem; }
-  .nav-links { gap: 6px; }
-  .nav-links a { font-size: 0.56rem; }
+  .nav { padding: 6px 8px; }
+  .nav-title { font-size: 0.72rem; margin-right: 6px; }
+  .nav-links { gap: 4px; }
+  .nav-links a { font-size: 0.52rem; padding: 2px 4px; }
 
-  .hero { min-height: 55vh; }
-  .hero h1 { font-size: 2.2rem; }
+  .hero { min-height: 50vh; padding-top: 40px; }
+  .hero h1 { font-size: 2rem; }
+  .hero-subtitle { font-size: 0.7rem; margin-bottom: 16px; }
+  .hero-observation { padding: 8px 8px 8px 18px; font-size: 0.65rem; }
 
-  .method-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
-  .method-card { padding: 14px 10px; }
+  .section-title { font-size: 1.15rem; margin-bottom: 16px; }
 
-  .stats-row { grid-template-columns: 1fr 1fr; gap: 8px; }
-  .stat-card { padding: 12px 8px; }
-  .stat-value { font-size: 1.05rem; }
+  .method-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .method-card { padding: 12px 8px; }
+  .method-card h3 { font-size: 0.75rem; }
+  .method-card p { font-size: 0.64rem; }
 
-  .employment-pie-col .pie-chart { width: 170px; height: 170px; min-width: 170px; }
-  .employment-pie-col .pie-center { width: 66px; height: 66px; }
-  .pie-sector-label { font-size: 0.4rem; }
-  .pie-sector-label .pct { font-size: 0.5rem; }
+  .findings-grid { gap: 8px; margin-top: 16px; }
+  .highlight-card { padding: 12px 10px; }
+  .highlight-card h3 { font-size: 0.8rem; }
+  .highlight-card p { font-size: 0.68rem; }
 
-  .growth-card { padding: 14px 12px; }
-  .growth-num { font-size: 1.3rem; }
-  .core-quote { font-size: 1.15rem; }
-  .action-list li { padding: 14px 0 14px 34px; }
-  .action-list li::before { width: 26px; height: 26px; font-size: 0.62rem; top: 12px; }
+  .data-table { font-size: 0.54rem; }
+  .data-table thead th { padding: 5px 3px; font-size: 0.5rem; }
+  .data-table tbody td { padding: 4px 3px; }
+  .rank-num { font-size: 0.62rem; }
+
+  .stats-row { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .stat-card { padding: 10px 6px; }
+  .stat-value { font-size: 1rem; }
+
+  .struggle-block { gap: 8px; margin-bottom: 22px; }
+  .struggle-num { font-size: 1.6rem; }
+  .struggle-text h3 { font-size: 0.82rem; }
+  .struggle-text p { font-size: 0.68rem; }
+  .quote-bubble { padding: 6px 8px 6px 14px; font-size: 0.62rem; }
+
+  .growth-card { padding: 12px 10px; }
+  .growth-num { font-size: 1.15rem; }
+  .growth-card h3 { font-size: 0.78rem; }
+
+  .core-quote { font-size: 1rem; }
+  .core-keywords span { padding: 4px 8px; font-size: 0.58rem; }
+
+  .action-list li { padding: 10px 0 10px 28px; }
+  .action-list li::before { width: 22px; height: 22px; font-size: 0.58rem; top: 9px; }
+
+  .employment-pie-col .pie-chart { width: 150px; height: 150px; min-width: 150px; }
+  .employment-pie-col .pie-center { width: 58px; height: 58px; }
+  .pie-sector-label { font-size: 0.38rem; }
+
+  .persona-section { padding: 32px 0 24px; }
+  .persona-intro h2 { font-size: 1.1rem; }
+  .persona-puzzle { gap: 6px; }
+  .persona-piece { padding: 12px 10px 10px; }
+  .persona-icon-ring { width: 30px; height: 30px; font-size: 0.9rem; }
+  .persona-name { font-size: 0.75rem; }
+  .persona-quote { font-size: 0.62rem; }
 }
 
 /* ========== Scroll Indicator ========== */
@@ -1045,12 +1355,11 @@ a:hover { color: var(--purple); }
 <nav class="nav" id="nav">
   <span class="nav-title">蝶化</span>
   <ul class="nav-links">
-    <li><a href="#info">/信息来源</a></li>
-    <li><a href="#findings">/发现</a></li>
-    <li><a href="#struggles">/困境</a></li>
-    <li><a href="#growth">/增长点</a></li>
-    <li><a href="#insight">/核心洞察</a></li>
-    <li><a href="#actions">/启示</a></li>
+    <li><a href="#info">动机</a></li>
+    <li><a href="#findings">发现</a></li>
+    <li><a href="#struggles">判断</a></li>
+    <li><a href="#insight">洞察</a></li>
+    <li><a href="#actions">启示</a></li>
   </ul>
 </nav>
 
@@ -1116,54 +1425,67 @@ a:hover { color: var(--purple); }
     <div class="particle"></div>
   </div>
 
-  <!-- Big background butterfly -->
+  <!-- Big background butterfly — glowing particle-line style -->
   <div class="hero-bg-butterfly">
     <svg viewBox="0 0 600 500" fill="none" preserveAspectRatio="xMidYMid meet">
-      <!-- Left upper wing - hand-drawn flowing bezier -->
-      <path d="M300,250 C235,195 145,130 95,115 C78,135 58,185 92,215 C135,248 230,242 300,250" 
-            stroke="#d478ff" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-      <!-- Sketch shadow line for hand-drawn feel -->
-      <path d="M298,248 C233,193 143,128 93,113" 
-            stroke="#e0a0ff" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.5"/>
+      <defs>
+        <filter id="hero-bf-glow">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="blur1"/>
+          <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur2"/>
+          <feMerge>
+            <feMergeNode in="blur2"/>
+            <feMergeNode in="blur1"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
 
-      <!-- Left lower wing -->
-      <path d="M300,250 C255,262 175,295 128,348 C118,380 138,425 178,415 C228,396 282,312 300,250" 
-            stroke="#c868ff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-      <path d="M298,248 C253,260 173,293 126,346" 
-            stroke="#e0a0ff" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.5"/>
+      <!-- Particle line group with glow -->
+      <g filter="url(#hero-bf-glow)" opacity="0.85">
+        <!-- Left upper wing -->
+        <path d="M300,250 C235,195 145,130 95,115 C78,135 58,185 92,215 C135,248 230,242 300,250" 
+              stroke="#e488ff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-dasharray="2 6"/>
+        <!-- Left lower wing -->
+        <path d="M300,250 C255,262 175,295 128,348 C118,380 138,425 178,415 C228,396 282,312 300,250" 
+              stroke="#d880ff" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="2 6"/>
+        <!-- Right upper wing -->
+        <path d="M300,250 C368,192 458,125 508,110 C526,128 545,178 512,208 C468,242 372,238 300,250" 
+              stroke="#e488ff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-dasharray="2 6"/>
+        <!-- Right lower wing -->
+        <path d="M300,250 C348,260 428,288 476,340 C486,372 466,418 426,408 C376,390 320,308 300,250" 
+              stroke="#d880ff" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="2 6"/>
 
-      <!-- Right upper wing - slightly asymmetric for organic feel -->
-      <path d="M300,250 C368,192 458,125 508,110 C526,128 545,178 512,208 C468,242 372,238 300,250" 
-            stroke="#d478ff" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-      <path d="M298,248 C366,190 456,123 506,108" 
-            stroke="#e0a0ff" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.5"/>
+        <!-- Inner wing veins -->
+        <path d="M300,250 C270,210 195,165 140,160" stroke="#f0a0ff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-dasharray="1.5 5"/>
+        <path d="M300,250 C330,208 408,160 462,155" stroke="#f0a0ff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-dasharray="1.5 5"/>
+        <path d="M300,250 C265,275 195,310 160,345" stroke="#f0a0ff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-dasharray="1.5 5"/>
+        <path d="M300,250 C338,272 410,305 445,340" stroke="#f0a0ff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-dasharray="1.5 5"/>
 
-      <!-- Right lower wing -->
-      <path d="M300,250 C348,260 428,288 476,340 C486,372 466,418 426,408 C376,390 320,308 300,250" 
-            stroke="#c868ff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-      <path d="M298,248 C346,258 426,286 474,338" 
-            stroke="#e0a0ff" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.5"/>
+        <!-- Body -->
+        <path d="M300,155 C303,195 304,285 300,345" stroke="#e488ff" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="1.5 4"/>
 
-      <!-- Inner wing veins - minimal strokes -->
-      <path d="M300,250 C270,210 195,165 140,160" stroke="#c878ff" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.6"/>
-      <path d="M300,250 C330,208 408,160 462,155" stroke="#c878ff" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.6"/>
-      <path d="M300,250 C265,275 195,310 160,345" stroke="#c878ff" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.5"/>
-      <path d="M300,250 C338,272 410,305 445,340" stroke="#c878ff" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.5"/>
+        <!-- Antennae -->
+        <path d="M300,155 C290,132 272,100 258,78" stroke="#f0a0ff" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="1.5 5"/>
+        <path d="M300,155 C310,130 332,95 348,72" stroke="#f0a0ff" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="1.5 5"/>
 
-      <!-- Body - graceful curved line -->
-      <path d="M300,155 C303,195 304,285 300,345" stroke="#d478ff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- Wing tip accent dots -->
+        <circle cx="95" cy="115" r="3" fill="#e488ff"/>
+        <circle cx="508" cy="110" r="3" fill="#e488ff"/>
+        <circle cx="128" cy="348" r="3" fill="#d880ff"/>
+        <circle cx="476" cy="340" r="3" fill="#d880ff"/>
 
-      <!-- Antennae - sweeping curves -->
-      <path d="M300,155 C290,132 272,100 258,78" stroke="#d478ff" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-      <circle cx="258" cy="78" r="3" fill="#d478ff" opacity="0.7"/>
-      <path d="M300,155 C310,130 332,95 348,72" stroke="#d478ff" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-      <circle cx="348" cy="72" r="3" fill="#d478ff" opacity="0.7"/>
+        <!-- Antenna tip dots -->
+        <circle cx="258" cy="78" r="3.5" fill="#f0a0ff"/>
+        <circle cx="348" cy="72" r="3.5" fill="#f0a0ff"/>
 
-      <!-- Wing tip accents -->
-      <circle cx="95" cy="115" r="2.5" fill="#d478ff" opacity="0.5"/>
-      <circle cx="508" cy="110" r="2.5" fill="#d478ff" opacity="0.5"/>
-      <circle cx="128" cy="348" r="2.5" fill="#c868ff" opacity="0.5"/>
-      <circle cx="476" cy="340" r="2.5" fill="#c868ff" opacity="0.5"/>
+        <!-- Scattered sparkle particles -->
+        <circle cx="120" cy="170" r="1.5" fill="#f0a0ff" opacity="0.7"/>
+        <circle cx="480" cy="165" r="1.5" fill="#f0a0ff" opacity="0.7"/>
+        <circle cx="150" cy="320" r="1.8" fill="#e488ff" opacity="0.6"/>
+        <circle cx="455" cy="315" r="1.8" fill="#e488ff" opacity="0.6"/>
+        <circle cx="200" cy="140" r="1.2" fill="#f0a0ff" opacity="0.5"/>
+        <circle cx="405" cy="135" r="1.2" fill="#f0a0ff" opacity="0.5"/>
+      </g>
     </svg>
   </div>
 
@@ -1217,13 +1539,66 @@ a:hover { color: var(--purple); }
   </div>
 </section>
 
+<!-- ============ 求职人群画像 ============ -->
+<section class="persona-section" id="personas">
+  <div class="container">
+    <div class="persona-intro">
+      <span class="section-label fade-up">Persona Mapping</span>
+      <h2 class="fade-up" style="transition-delay:0.1s;">五类求职人群画像</h2>
+      <p class="persona-subtitle fade-up" style="transition-delay:0.2s;">基于访谈和社区观察归纳的五种典型求职心态，像拼图一样勾勒出影视毕业生的选择光谱</p>
+    </div>
+
+    <div class="persona-puzzle">
+      <!-- 1: 进取转型型 -->
+      <div class="persona-piece">
+        <div class="persona-icon-ring">🔄</div>
+        <div class="persona-name">进取转型型</div>
+        <span class="persona-keyword">主动跨界</span>
+        <p class="persona-quote">"不认命。影视专业的技能在互联网运营、品牌策划同样能打——与其等机会，不如<em>自己重新定义赛道</em>。"</p>
+      </div>
+
+      <!-- 2: 求稳WLB型 -->
+      <div class="persona-piece">
+        <div class="persona-icon-ring">⚖️</div>
+        <div class="persona-name">求稳WLB型</div>
+        <span class="persona-keyword">稳中求创</span>
+        <p class="persona-quote">"编导加班太狠了。想找一个<em>有稳定底薪、又能保留创意空间</em>的岗位，不想把身体熬垮。"</p>
+      </div>
+
+      <!-- 3: 理想受挫型 -->
+      <div class="persona-piece">
+        <div class="persona-icon-ring">💔</div>
+        <div class="persona-name">理想受挫型</div>
+        <span class="persona-keyword">迷茫徘徊</span>
+        <p class="persona-quote">拒掉信息流编导——"那不就是<em>流水线螺丝钉</em>吗？"但拒完之后，下一步往哪走，还在找答案。</p>
+      </div>
+
+      <!-- 4: 体制避险型 -->
+      <div class="persona-piece">
+        <div class="persona-icon-ring">🏛️</div>
+        <div class="persona-name">体制避险型</div>
+        <span class="persona-keyword">坚定考公</span>
+        <p class="persona-quote">"<em>一眼望到头对我来说是挺好的归宿</em>。"行业波动太大，稳定压倒一切，考公是最清晰的路。</p>
+      </div>
+
+      <!-- 5: 有底线探索型 -->
+      <div class="persona-piece">
+        <div class="persona-icon-ring">🎬</div>
+        <div class="persona-name">有底线探索型</div>
+        <span class="persona-keyword">内容坚持</span>
+        <p class="persona-quote">不想做传统拍剪，想做短剧——但<em>拒绝AI短剧</em>。"内容创作是有温度的，不能让算法完全接管。"</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ 02 我发现了什么 ============ -->
 <section class="section" id="findings">
   <div class="container">
     <div class="section-num">02</div>
     <h2 class="section-title fade-up">我发现了什么</h2>
 
-    <div class="findings-grid" style="margin-top:32px; display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+    <div class="findings-grid">
       <div class="highlight-card fade-up">
         <div class="label">发现 1</div>
         <h3>灵活就业是影视专业的第一大去向</h3>
@@ -1257,7 +1632,7 @@ a:hover { color: var(--purple); }
     </div>
     <p class="annot" style="margin-bottom:40px;">特点：仅23%做"导演/编导"，剩余77%分散在运营、编辑、策划等泛内容岗位——<strong>影视专业 ≠ 只能做影视</strong>。</p>
 
-    <h3 style="margin:56px 0 12px; font-size:1rem; color:var(--cyan);">就业版图 · 六大方向 × 18个代表性岗位 · 按占比降序排列</h3>
+    <h3 style="margin:56px 0 12px; font-size:1rem; color:var(--cyan);">泛内容类岗位就业版图·按占比降序排列</h3>
     <p class="annot" style="margin-bottom:20px; font-size:0.78rem;">
       扇区按占比从大到小顺时针排列。占比基于岗位大类排名的估算值，非直接统计。<br>
       需求量级：高=有大量招聘数据支撑 / 中=持续招聘但量级一般 / 低=岗位稀缺或报录比极高。数据来源详见附录。
@@ -1550,53 +1925,66 @@ a:hover { color: var(--purple); }
 
 <!-- ============ 核心洞察 ============ -->
 <section class="core-insight" id="insight">
-  <!-- Big background butterfly -->
+  <!-- Big background butterfly — glowing particle-line style -->
   <div class="core-bg-butterfly">
     <svg viewBox="0 0 600 500" fill="none" preserveAspectRatio="xMidYMid meet">
-      <!-- Left upper wing - hand-drawn flowing bezier -->
-      <path d="M300,250 C235,195 145,130 95,115 C78,135 58,185 92,215 C135,248 230,242 300,250" 
-            stroke="#d478ff" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-      <path d="M298,248 C233,193 143,128 93,113" 
-            stroke="#e0a0ff" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.5"/>
+      <defs>
+        <filter id="core-bf-glow">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="blur1"/>
+          <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur2"/>
+          <feMerge>
+            <feMergeNode in="blur2"/>
+            <feMergeNode in="blur1"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
 
-      <!-- Left lower wing -->
-      <path d="M300,250 C255,262 175,295 128,348 C118,380 138,425 178,415 C228,396 282,312 300,250" 
-            stroke="#c868ff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-      <path d="M298,248 C253,260 173,293 126,346" 
-            stroke="#e0a0ff" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.5"/>
+      <g filter="url(#core-bf-glow)" opacity="0.85">
+        <!-- Left upper wing -->
+        <path d="M300,250 C235,195 145,130 95,115 C78,135 58,185 92,215 C135,248 230,242 300,250" 
+              stroke="#e488ff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-dasharray="2 6"/>
+        <!-- Left lower wing -->
+        <path d="M300,250 C255,262 175,295 128,348 C118,380 138,425 178,415 C228,396 282,312 300,250" 
+              stroke="#d880ff" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="2 6"/>
+        <!-- Right upper wing -->
+        <path d="M300,250 C368,192 458,125 508,110 C526,128 545,178 512,208 C468,242 372,238 300,250" 
+              stroke="#e488ff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-dasharray="2 6"/>
+        <!-- Right lower wing -->
+        <path d="M300,250 C348,260 428,288 476,340 C486,372 466,418 426,408 C376,390 320,308 300,250" 
+              stroke="#d880ff" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="2 6"/>
 
-      <!-- Right upper wing -->
-      <path d="M300,250 C368,192 458,125 508,110 C526,128 545,178 512,208 C468,242 372,238 300,250" 
-            stroke="#d478ff" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-      <path d="M298,248 C366,190 456,123 506,108" 
-            stroke="#e0a0ff" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.5"/>
+        <!-- Inner wing veins -->
+        <path d="M300,250 C270,210 195,165 140,160" stroke="#f0a0ff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-dasharray="1.5 5"/>
+        <path d="M300,250 C330,208 408,160 462,155" stroke="#f0a0ff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-dasharray="1.5 5"/>
+        <path d="M300,250 C265,275 195,310 160,345" stroke="#f0a0ff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-dasharray="1.5 5"/>
+        <path d="M300,250 C338,272 410,305 445,340" stroke="#f0a0ff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-dasharray="1.5 5"/>
 
-      <!-- Right lower wing -->
-      <path d="M300,250 C348,260 428,288 476,340 C486,372 466,418 426,408 C376,390 320,308 300,250" 
-            stroke="#c868ff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-      <path d="M298,248 C346,258 426,286 474,338" 
-            stroke="#e0a0ff" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.5"/>
+        <!-- Body -->
+        <path d="M300,155 C303,195 304,285 300,345" stroke="#e488ff" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="1.5 4"/>
 
-      <!-- Inner wing veins -->
-      <path d="M300,250 C270,210 195,165 140,160" stroke="#c878ff" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.6"/>
-      <path d="M300,250 C330,208 408,160 462,155" stroke="#c878ff" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.6"/>
-      <path d="M300,250 C265,275 195,310 160,345" stroke="#c878ff" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.5"/>
-      <path d="M300,250 C338,272 410,305 445,340" stroke="#c878ff" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.5"/>
+        <!-- Antennae -->
+        <path d="M300,155 C290,132 272,100 258,78" stroke="#f0a0ff" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="1.5 5"/>
+        <path d="M300,155 C310,130 332,95 348,72" stroke="#f0a0ff" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="1.5 5"/>
 
-      <!-- Body -->
-      <path d="M300,155 C303,195 304,285 300,345" stroke="#d478ff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- Wing tip accent dots -->
+        <circle cx="95" cy="115" r="3" fill="#e488ff"/>
+        <circle cx="508" cy="110" r="3" fill="#e488ff"/>
+        <circle cx="128" cy="348" r="3" fill="#d880ff"/>
+        <circle cx="476" cy="340" r="3" fill="#d880ff"/>
 
-      <!-- Antennae -->
-      <path d="M300,155 C290,132 272,100 258,78" stroke="#d478ff" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-      <circle cx="258" cy="78" r="3" fill="#d478ff" opacity="0.7"/>
-      <path d="M300,155 C310,130 332,95 348,72" stroke="#d478ff" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-      <circle cx="348" cy="72" r="3" fill="#d478ff" opacity="0.7"/>
+        <!-- Antenna tip dots -->
+        <circle cx="258" cy="78" r="3.5" fill="#f0a0ff"/>
+        <circle cx="348" cy="72" r="3.5" fill="#f0a0ff"/>
 
-      <!-- Wing tip accents -->
-      <circle cx="95" cy="115" r="2.5" fill="#d478ff" opacity="0.5"/>
-      <circle cx="508" cy="110" r="2.5" fill="#d478ff" opacity="0.5"/>
-      <circle cx="128" cy="348" r="2.5" fill="#c868ff" opacity="0.5"/>
-      <circle cx="476" cy="340" r="2.5" fill="#c868ff" opacity="0.5"/>
+        <!-- Scattered sparkle particles -->
+        <circle cx="120" cy="170" r="1.5" fill="#f0a0ff" opacity="0.7"/>
+        <circle cx="480" cy="165" r="1.5" fill="#f0a0ff" opacity="0.7"/>
+        <circle cx="150" cy="320" r="1.8" fill="#e488ff" opacity="0.6"/>
+        <circle cx="455" cy="315" r="1.8" fill="#e488ff" opacity="0.6"/>
+        <circle cx="200" cy="140" r="1.2" fill="#f0a0ff" opacity="0.5"/>
+        <circle cx="405" cy="135" r="1.2" fill="#f0a0ff" opacity="0.5"/>
+      </g>
     </svg>
   </div>
 
@@ -1711,6 +2099,13 @@ a:hover { color: var(--purple); }
   </div>
 </footer>
 
+<!-- ============ Back to Top ============ -->
+<button class="back-to-top" id="backToTop" title="回到顶部" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="18 15 12 9 6 15"/>
+  </svg>
+</button>
+
 <!-- ============ Decorative Floating Butterflies (Geometric) ============ -->
 <div class="float-butterfly" id="fb1" style="top:15%;left:5%;">
   <svg viewBox="0 0 32 28">
@@ -1769,6 +2164,16 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
 
 document.querySelectorAll('.fade-up, .fade-in').forEach(el => observer.observe(el));
+
+// ===== PERSONA PUZZLE OBSERVER =====
+const personaObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.2, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.persona-piece').forEach(el => personaObserver.observe(el));
 
 // ===== SCROLL BUTTERFLY =====
 const scrollTrack = document.getElementById('scrollTrack');
@@ -1961,6 +2366,30 @@ statCards.forEach(el => statObserver.observe(el));
   }
 
   requestAnimationFrame(animateCursor);
+})();
+
+// ===== BACK TO TOP =====
+(function() {
+  var btn = document.getElementById('backToTop');
+  if (!btn) return;
+  var ticking = false;
+  function onScroll() {
+    if (!ticking) {
+      requestAnimationFrame(function() {
+        if (window.scrollY > 600) {
+          btn.classList.add('visible');
+        } else {
+          btn.classList.remove('visible');
+        }
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  btn.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 })();
 </script>
 
